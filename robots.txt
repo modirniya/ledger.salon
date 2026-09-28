@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://modirniya.github.io/ledger.salon/sitemap.xml

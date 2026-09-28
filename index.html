@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Ledger: the ticket pad for nail salons</title>
+<meta name="description" content="Salon Ledger replaces the paper ticket pad in nail salons. Techs log tickets on their own phones, even offline; the owner gets per-tech totals for payday.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Salon Ledger">
+<meta property="og:title" content="Salon Ledger: the ticket pad for nail salons">
+<meta property="og:description" content="Salon Ledger replaces the paper ticket pad in nail salons. Techs log tickets on their own phones, even offline; the owner gets per-tech totals for payday.">
+<link rel="canonical" href="https://modirniya.github.io/ledger.salon/">
+<meta property="og:url" content="https://modirniya.github.io/ledger.salon/">
+<meta name="theme-color" content="#fbf8f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='2' width='24' height='28' rx='5' fill='%23b4436c'/%3E%3Cpath d='M10 11h12M10 16h12M10 21h7' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbf8f5;--fg:#23201d;--muted:#6b635c;--line:#e7dfd7;--card:#fff;
+--accent:#b4436c;--accent-fg:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#171513;--fg:#f1ece7;--muted:#aaa198;
+--line:#2f2a26;--card:#211e1b;--accent:#e98bae;--accent-fg:#171513;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:46rem;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+gap:8px 20px;padding-top:14px;padding-bottom:14px}
+.brand{font-weight:700;color:var(--fg);text-decoration:none;display:flex;align-items:center;
+gap:10px}
+.brand svg{width:28px;height:28px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover,nav a[aria-current]{color:var(--fg)}
+main{padding:40px 0 56px}
+.eyebrow{margin:0 0 6px;color:var(--accent);font-weight:600;font-size:14px;
+letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 16px;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.3;margin:44px 0 10px}
+h3{font-size:18px;margin:0 0 8px}
+.lede{font-size:19px;color:var(--muted);margin:0 0 20px}
+.status{background:var(--card);border:1px solid var(--line);border-radius:12px;
+padding:14px 16px;margin:24px 0 0}
+.cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card ul{margin:0;padding-left:20px}
+.card li+li{margin-top:8px}
+dt{font-weight:600;margin-top:24px}
+dd{margin:6px 0 0}
+.note{color:var(--muted);font-size:15px;border-top:1px solid var(--line);padding-top:16px;
+margin-top:32px}
+.legal h1{font-size:28px}
+.legal h2{font-size:21px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:20px;padding-bottom:28px}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="4" fill="currentColor" opacity=".12"/><rect x="5" y="3" width="22" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 11h12M10 16h12M10 21h7" stroke="#b4436c" stroke-width="2.4" stroke-linecap="round"/></svg>Salon Ledger</a>
+<nav aria-label="Site"><a href="./" aria-current="page">Home</a><a href="./support/">Support</a><a href="./privacy/">Privacy</a><a href="./terms/">Terms</a></nav>
+</div></header>
+<main><div class="wrap">
+<p class="eyebrow">For nail salons</p>
+<h1>The ticket pad, on every tech's phone.</h1>
+<p class="lede">Salon Ledger replaces the paper service-ticket pad. Each tech logs tickets on their own phone in a few seconds, even with no Wi-Fi. The owner sees every ticket and gets per-tech totals for payday in one tap.</p>
+<p class="status">Salon Ledger is in a closed pilot on iPhone and Android. Want to try it in your salon? Write to <a href="mailto:hello@neuera.app">hello@neuera.app</a>.</p>
+<section id="why">
+<h2>Paper tickets cost you on payday</h2>
+<p>Paper stubs are slow to total, easy to lose and hard to read. Every pay period someone hand-adds a stack per tech, and when a number is wrong there is no way to see who changed what.</p>
+</section>
+<section id="how">
+<h2>How it works</h2>
+<div class="cols">
+<div class="card"><h3>For techs</h3><ul><li>Link your phone once by scanning a code from the owner. No account, no password.</li><li>New ticket: tap the services, adjust a price if needed, add a tip, save. The total adds itself.</li><li>See today's tickets and your running total.</li><li>Fix or void your own tickets until the owner closes the period.</li></ul></div>
+<div class="card"><h3>For the owner</h3><ul><li>Add your techs and your service menu with default prices.</li><li>See every ticket by tech and day, and fix any of them.</li><li>Every change is kept: who changed a ticket, when, and what it was before.</li><li>Close past days so they can't change after payday.</li></ul></div>
+</div>
+</section>
+<section id="offline">
+<h2>No Wi-Fi? Keep working.</h2>
+<p>Tickets are saved on the phone first and sent in the background when a connection comes back. Nothing waits on the network, and a small counter shows anything not sent yet.</p>
+<p>Tickets that arrive late, or dated inside a closed period, go to the owner's review list instead of silently changing totals.</p>
+</section>
+<section id="payday">
+<h2>Payday in one tap</h2>
+<p>Pick a date range and get each tech's service total, cash and card tips, and ticket count. Export it as a CSV for your spreadsheet or accountant.</p>
+</section>
+<section id="scope">
+<h2>What it doesn't do</h2>
+<p>Salon Ledger does one job: it replaces the ticket pad. It does not:</p>
+<ul><li>take payments or process tips (tips are recorded, not charged);</li><li>calculate commission or run payroll (you apply your own split to the totals);</li><li>book appointments or keep client profiles. No customer information is entered at all.</li></ul>
+</section>
+</div></main>
+<footer><div class="wrap">
+<span>&copy; 2026 NeuEra Apps LLC</span>
+<a href="./support/">Support</a>
+<a href="./privacy/">Privacy</a>
+<a href="./terms/">Terms</a>
+<a href="mailto:hello@neuera.app">hello@neuera.app</a>
+</div></footer>
+</body>
+</html>
