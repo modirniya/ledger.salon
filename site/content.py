@@ -18,15 +18,17 @@ YEAR = 2026
 LEGAL_HUB = "https://legal.neuera.app/salonledger/"
 
 HOME = {
-    "title": "Salon Ledger: the ticket pad for nail salons",
-    "desc": "Salon Ledger replaces the paper ticket pad in nail salons. Techs log tickets on "
-            "their own phones, even offline; the owner gets per-tech totals for payday.",
-    "eyebrow": "For nail salons",
-    "h1": "The ticket pad, on every tech's phone.",
-    "lede": "Salon Ledger replaces the paper service-ticket pad. Each tech logs tickets on "
-            "their own phone in a few seconds, even with no Wi-Fi. The owner sees every "
-            "ticket and gets per-tech totals for payday in one tap.",
-    "status": "Salon Ledger is in a closed pilot on iPhone and Android. "
+    "title": "Salon Ledger: the ticket pad for any salon",
+    "desc": "Salon Ledger replaces the paper ticket pad in nail and hair salons, barbershops, "
+            "lash and brow studios, spas, massage and makeup studios. Staff log tickets on their own phones, even "
+            "offline; the owner gets per-person totals for payday.",
+    "eyebrow": "For every kind of salon",
+    "h1": "The ticket pad, on every phone in your salon.",
+    "lede": "Salon Ledger replaces the paper service-ticket pad. Your techs, stylists, "
+            "barbers or therapists each log tickets on their own phone in a few seconds, "
+            "even with no Wi-Fi. You see every ticket and get each person's totals for "
+            "payday in one tap.",
+    "status": "Salon Ledger is in closed testing on iPhone and Android. "
               "Want to try it in your salon? Write to {email}.",
     "sections": [
         {
@@ -34,8 +36,21 @@ HOME = {
             "h2": "Paper tickets cost you on payday",
             "body": [
                 "Paper stubs are slow to total, easy to lose and hard to read. Every pay "
-                "period someone hand-adds a stack per tech, and when a number is wrong "
+                "period someone hand-adds a stack per person, and when a number is wrong "
                 "there is no way to see who changed what.",
+            ],
+        },
+        {
+            "id": "salons",
+            "h2": "Set up for your kind of salon",
+            "body": [
+                "Pick your type of salon: Nail, Hair, Barber, Lash &amp; Brow, Skin &amp; "
+                "Spa, Massage, Makeup or Other. You start with a service menu for that "
+                "type, grouped into categories, and you change it to match yours: names, "
+                "prices, order.",
+                "Choose what your staff are called: Techs, Stylists, Barbers, Artists, "
+                "Estheticians, Therapists, Providers or just Staff. That word is used on every screen, "
+                "in the report and in the CSV.",
             ],
         },
         {
@@ -43,21 +58,25 @@ HOME = {
             "h2": "How it works",
             "columns": [
                 {
-                    "h3": "For techs",
+                    "h3": "For your staff",
                     "items": [
                         "Link your phone once by scanning a code from the owner. "
                         "No account, no password.",
-                        "New ticket: tap the services, adjust a price if needed, add a "
-                        "tip, save. The total adds itself.",
-                        "See today's tickets and your running total.",
-                        "Fix or void your own tickets until the owner closes the period.",
+                        "New ticket: tap the services, add a tip, save. The total adds "
+                        "itself.",
+                        "Long menu? Find a service by category, in your recent ones, or "
+                        "by typing a few letters.",
+                        "Services priced \u201cFrom $X\u201d (a balayage, a long-hair "
+                        "cut) ask for the real price on the keypad.",
+                        "See today's tickets and your running total. Fix or void your own "
+                        "tickets until the owner closes the period.",
                     ],
                 },
                 {
                     "h3": "For the owner",
                     "items": [
-                        "Add your techs and your service menu with default prices.",
-                        "See every ticket by tech and day, and fix any of them.",
+                        "Add your staff and your service menu with your own prices.",
+                        "See every ticket by person and day, and fix any of them.",
                         "Every change is kept: who changed a ticket, when, and what it "
                         "was before.",
                         "Close past days so they can't change after payday.",
@@ -80,8 +99,9 @@ HOME = {
             "id": "payday",
             "h2": "Payday in one tap",
             "body": [
-                "Pick a date range and get each tech's service total, cash and card tips, "
-                "and ticket count. Export it as a CSV for your spreadsheet or accountant.",
+                "Pick a date range and get each person's service total, cash and card "
+                "tips, and ticket count. Export it as a CSV for your spreadsheet or "
+                "accountant.",
             ],
         },
         {
@@ -94,7 +114,8 @@ HOME = {
                 "take payments or process tips (tips are recorded, not charged);",
                 "calculate commission or run payroll (you apply your own split to the totals);",
                 "book appointments or keep client profiles. No customer information is "
-                "entered at all.",
+                "entered at all;",
+                "sell retail products, track inventory, or handle booth or chair rent.",
             ],
         },
     ],
@@ -107,21 +128,21 @@ SUPPORT = {
     "h1": "Questions and answers",
     "lede": "Can't find your answer? Write to {email}.",
     "faq": [
-        ("How does a tech link their phone?",
-         "In the owner app, open <strong>Team</strong>, pick the tech and tap "
-         "<strong>Link phone</strong>. On the tech's phone, choose <strong>Link this "
+        ("How does a staff member link their phone?",
+         "In the owner app, open <strong>Team</strong>, pick the person and tap "
+         "<strong>Link phone</strong>. On their phone, choose <strong>Link this "
          "phone</strong> and scan the code, or type it. The code works once and expires "
          "after 10 minutes."),
         ("What happens without Wi-Fi?",
-         "Techs keep logging tickets as usual. They are stored on the phone and sent "
+         "Staff keep logging tickets as usual. They are stored on the phone and sent "
          "automatically once the phone is back online."),
-        ("A tech got a new phone, or left the salon.",
-         "Tap <strong>Link phone</strong> again for that tech: the new code unlinks the "
-         "old phone. For a tech who left, tap <strong>Turn off</strong>. Their past "
+        ("Someone got a new phone, or left the salon.",
+         "Tap <strong>Link phone</strong> again for that person: the new code unlinks the "
+         "old phone. For someone who left, tap <strong>Turn off</strong>. Their past "
          "tickets stay in your reports."),
-        ("Can a tech change a ticket after payday?",
+        ("Can staff change a ticket after payday?",
          "Not once you close those days. In the <strong>Salon</strong> tab, tap "
-         "<strong>Close days before…</strong> and techs can no longer change tickets from "
+         "<strong>Close days before…</strong> and your staff can no longer change tickets from "
          "those days. You still can, and every change is recorded in the ticket's history."),
         ("What does void do?",
          "A void takes a ticket out of the totals for good. The ticket itself is never "
@@ -131,7 +152,7 @@ SUPPORT = {
          "shows totals; your commission rules are applied by you."),
         ("How do I delete my salon's data?",
          "Email {email} from the owner's sign-in address and we'll delete the salon, its "
-         "techs and its tickets. Uninstalling the app from a tech's phone removes the "
+         "staff and its tickets. Uninstalling the app from a staff member's phone removes the "
          "tickets stored on that phone."),
     ],
 }
