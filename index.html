@@ -3,107 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Salon Ledger: the ticket pad for any salon</title>
-<meta name="description" content="Salon Ledger replaces the paper ticket pad in nail and hair salons, barbershops, lash and brow studios, spas, massage and makeup studios. Staff log tickets on their own phones, even offline; the owner gets per-person totals for payday.">
+<title>Chairtab: the ticket pad for any salon</title>
+<meta name="description" content="Staff log service tickets and tips on their own phones, even offline. The owner sees every ticket and gets each person&#x27;s totals for payday. Now in pilot.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Salon Ledger">
-<meta property="og:title" content="Salon Ledger: the ticket pad for any salon">
-<meta property="og:description" content="Salon Ledger replaces the paper ticket pad in nail and hair salons, barbershops, lash and brow studios, spas, massage and makeup studios. Staff log tickets on their own phones, even offline; the owner gets per-person totals for payday.">
+<meta property="og:site_name" content="Chairtab">
+<meta property="og:title" content="Chairtab: the ticket pad for any salon">
+<meta property="og:description" content="Staff log service tickets and tips on their own phones, even offline. The owner sees every ticket and gets each person&#x27;s totals for payday. Now in pilot.">
+<meta property="og:image" content="https://modirniya.github.io/ledger.salon/assets/icons/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chairtab: the ticket pad, on every phone in your salon.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chairtab: the ticket pad for any salon">
+<meta name="twitter:description" content="Staff log service tickets and tips on their own phones, even offline. The owner sees every ticket and gets each person&#x27;s totals for payday. Now in pilot.">
+<meta name="twitter:image" content="https://modirniya.github.io/ledger.salon/assets/icons/share.png">
+<meta name="theme-color" content="#fbf7f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151012" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<link rel="preload" href="./assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/site.css">
 <link rel="canonical" href="https://modirniya.github.io/ledger.salon/">
 <meta property="og:url" content="https://modirniya.github.io/ledger.salon/">
-<meta name="theme-color" content="#fbf8f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='2' width='24' height='28' rx='5' fill='%23b4436c'/%3E%3Cpath d='M10 11h12M10 16h12M10 21h7' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-<style>
-:root{--bg:#fbf8f5;--fg:#23201d;--muted:#6b635c;--line:#e7dfd7;--card:#fff;
---accent:#b4436c;--accent-fg:#fff;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#171513;--fg:#f1ece7;--muted:#aaa198;
---line:#2f2a26;--card:#211e1b;--accent:#e98bae;--accent-fg:#171513;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);
-font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--accent)}
-.wrap{max-width:46rem;margin:0 auto;padding:0 16px}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
-gap:8px 20px;padding-top:14px;padding-bottom:14px}
-.brand{font-weight:700;color:var(--fg);text-decoration:none;display:flex;align-items:center;
-gap:10px}
-.brand svg{width:28px;height:28px}
-nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
-nav a{color:var(--muted);text-decoration:none}
-nav a:hover,nav a[aria-current]{color:var(--fg)}
-main{padding:40px 0 56px}
-.eyebrow{margin:0 0 6px;color:var(--accent);font-weight:600;font-size:14px;
-letter-spacing:.06em;text-transform:uppercase}
-h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 16px;letter-spacing:-.01em}
-h2{font-size:24px;line-height:1.3;margin:44px 0 10px}
-h3{font-size:18px;margin:0 0 8px}
-.lede{font-size:19px;color:var(--muted);margin:0 0 20px}
-.status{background:var(--card);border:1px solid var(--line);border-radius:12px;
-padding:14px 16px;margin:24px 0 0}
-.cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.card ul{margin:0;padding-left:20px}
-.card li+li{margin-top:8px}
-dt{font-weight:600;margin-top:24px}
-dd{margin:6px 0 0}
-.note{color:var(--muted);font-size:15px;border-top:1px solid var(--line);padding-top:16px;
-margin-top:32px}
-.legal h1{font-size:28px}
-.legal h2{font-size:21px}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:20px;padding-bottom:28px}
-footer a{color:var(--muted)}
-</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://modirniya.github.io/ledger.salon/#publisher","name":"NeuEra Apps LLC","email":"hello@neuera.app"},{"@type":"WebSite","@id":"https://modirniya.github.io/ledger.salon/#website","url":"https://modirniya.github.io/ledger.salon/","name":"Chairtab","publisher":{"@id":"https://modirniya.github.io/ledger.salon/#publisher"}},{"@type":"SoftwareApplication","name":"Chairtab","url":"https://modirniya.github.io/ledger.salon/","applicationCategory":"BusinessApplication","operatingSystem":"iOS, Android","description":"Staff log service tickets and tips on their own phones, even offline. The owner sees every ticket and gets each person's totals for payday. Now in pilot.","image":"https://modirniya.github.io/ledger.salon/assets/icons/share.png","publisher":{"@id":"https://modirniya.github.io/ledger.salon/#publisher"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it ready to use?","acceptedAnswer":{"@type":"Answer","text":"Chairtab is in a small pilot on iPhone and Android. It isn't in the app stores yet. The pilot page tells you how to join."}},{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"There is no price yet. Ask us about the pilot."}},{"@type":"Question","name":"Do my staff need their own login?","acceptedAnswer":{"@type":"Answer","text":"No. The owner signs in with an email and password; a staff member's phone is linked with a one-time code from the owner."}},{"@type":"Question","name":"What do I need?","acceptedAnswer":{"@type":"Answer","text":"An iPhone or Android phone for you and for each staff member who logs tickets. The owner's screens need an internet connection; staff phones work offline."}}]}</script>
 </head>
 <body>
-<header><div class="wrap">
-<a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="4" fill="currentColor" opacity=".12"/><rect x="5" y="3" width="22" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 11h12M10 16h12M10 21h7" stroke="#b4436c" stroke-width="2.4" stroke-linecap="round"/></svg>Salon Ledger</a>
-<nav aria-label="Site"><a href="./" aria-current="page">Home</a><a href="./support/">Support</a><a href="./privacy/">Privacy</a><a href="./terms/">Terms</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#b4436c"/><rect x="9" y="7" width="14" height="18" rx="3" fill="#fff"/><path d="M12.2 12.3h7.6M12.2 15.8h7.6M12.2 19.3h4.4" stroke="#b4436c" stroke-width="1.7" stroke-linecap="round"/></svg>Chairtab</a>
+<nav class="nav" aria-label="Site"><a href="./how-it-works/">How it works</a><a href="./tips-and-payday/">Tips &amp; payday</a><a href="./support/">Support</a></nav>
+<a class="btn head-cta" href="./early-access/">Join the pilot</a>
 </div></header>
-<main><div class="wrap">
+<main id="main">
+<section class="hero"><div class="wrap">
+<div>
 <p class="eyebrow">For every kind of salon</p>
-<h1>The ticket pad, on every phone in your salon.</h1>
-<p class="lede">Salon Ledger replaces the paper service-ticket pad. Your techs, stylists, barbers or therapists each log tickets on their own phone in a few seconds, even with no Wi-Fi. You see every ticket and get each person's totals for payday in one tap.</p>
-<p class="status">Salon Ledger is in closed testing on iPhone and Android. Want to try it in your salon? Write to <a href="mailto:hello@neuera.app">hello@neuera.app</a>.</p>
-<section id="why">
-<h2>Paper tickets cost you on payday</h2>
-<p>Paper stubs are slow to total, easy to lose and hard to read. Every pay period someone hand-adds a stack per person, and when a number is wrong there is no way to see who changed what.</p>
-</section>
-<section id="salons">
-<h2>Set up for your kind of salon</h2>
-<p>Pick your type of salon: Nail, Hair, Barber, Lash &amp; Brow, Skin &amp; Spa, Massage, Makeup or Other. You start with a service menu for that type, grouped into categories, and you change it to match yours: names, prices, order.</p>
-<p>Choose what your staff are called: Techs, Stylists, Barbers, Artists, Estheticians, Therapists, Providers or just Staff. That word is used on every screen, in the report and in the CSV.</p>
-</section>
-<section id="how">
-<h2>How it works</h2>
-<div class="cols">
-<div class="card"><h3>For your staff</h3><ul><li>Link your phone once by scanning a code from the owner. No account, no password.</li><li>New ticket: tap the services, add a tip, save. The total adds itself.</li><li>Long menu? Find a service by category, in your recent ones, or by typing a few letters.</li><li>Services priced “From $X” (a balayage, a long-hair cut) ask for the real price on the keypad.</li><li>See today's tickets and your running total. Fix or void your own tickets until the owner closes the period.</li></ul></div>
-<div class="card"><h3>For the owner</h3><ul><li>Add your staff and your service menu with your own prices.</li><li>See every ticket by person and day, and fix any of them.</li><li>Every change is kept: who changed a ticket, when, and what it was before.</li><li>Close past days so they can't change after payday.</li></ul></div>
+<h1>The ticket pad, on <em>every phone</em> in your salon.</h1>
+<p class="lede">Chairtab replaces the paper service-ticket pad. Each tech, stylist or barber logs tickets on their own phone in a few taps, even with no Wi-Fi. You see every ticket, and each person's totals for payday, with cash and card tips apart.</p>
+<div class="actions"><a class="btn" href="./early-access/">Join the pilot<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn btn-ghost" href="./how-it-works/">See how it works</a></div>
+<p class="status">Chairtab is in a small pilot on iPhone and Android. It isn't in the app stores yet.</p>
 </div>
-</section>
-<section id="offline">
-<h2>No Wi-Fi? Keep working.</h2>
-<p>Tickets are saved on the phone first and sent in the background when a connection comes back. Nothing waits on the network, and a small counter shows anything not sent yet.</p>
-<p>Tickets that arrive late, or dated inside a closed period, go to the owner's review list instead of silently changing totals.</p>
-</section>
-<section id="payday">
-<h2>Payday in one tap</h2>
-<p>Pick a date range and get each person's service total, cash and card tips, and ticket count. Export it as a CSV for your spreadsheet or accountant.</p>
-</section>
-<section id="scope">
-<h2>What it doesn't do</h2>
-<p>Salon Ledger does one job: it replaces the ticket pad. It does not:</p>
-<ul><li>take payments or process tips (tips are recorded, not charged);</li><li>calculate commission or run payroll (you apply your own split to the totals);</li><li>book appointments or keep client profiles. No customer information is entered at all;</li><li>sell retail products, track inventory, or handle booth or chair rent.</li></ul>
-</section>
-</div></main>
-<footer><div class="wrap">
-<span>&copy; 2026 NeuEra Apps LLC</span>
-<a href="./support/">Support</a>
-<a href="./privacy/">Privacy</a>
-<a href="./terms/">Terms</a>
+<div>
+<div class="stage"><figure class="phone back"><span class="tag">Owner</span><img src="./assets/screens/payday-report.png" width="600" height="1067" alt="The Payday report for one week: each stylist&#x27;s services, cash tips, card tips and ticket count, with a total row." decoding="async" loading="lazy"></figure><figure class="phone front"><span class="tag">Staff phone</span><img src="./assets/screens/new-ticket.png" width="600" height="1067" alt="The New Ticket screen: Women&#x27;s Cut $65 and Deep Condition $25 picked from the Treatments category, a $15 card tip, and Save · $105.00." decoding="async" fetchpriority="high"></figure></div>
+<p class="shot-note">Real app screens, with example data.</p>
+</div>
+</div></section>
+
+<section class="block band-paper" id="why" aria-labelledby="why-h"><div class="wrap split">
+<div>
+<p class="eyebrow">The problem</p>
+<h2 id="why-h">Paper tickets cost you on payday.</h2>
+<p class="lede">Stubs are slow to add up, easy to lose and hard to read. Every pay period someone totals a stack per person by hand, and when a number is wrong there is no way to see who changed what.</p>
+</div>
+<div class="stub" role="img" aria-label="A paper ticket stub: a smudged service, a crossed-out total and a tip with a question mark."><div class="row"><span class="no">No. 0412</span><span class="no">Tech: Jen?</span></div><div class="row"><span>Gel mani</span><span>35</span></div><div class="row"><span>Design (2 nails)</span><span>10</span></div><div class="row"><span>Tip</span><span><span class="q">cash?</span></span></div><div class="row"><span>Total</span><span><s>40</s> 45</span></div></div>
+</div>
+</div></section>
+
+<section class="block" id="steps" aria-labelledby="steps-h"><div class="wrap">
+<div class="head"><p class="eyebrow">How it works</p><h2 id="steps-h">From ticket to payday, in three steps.</h2></div>
+<ol class="steps row3"><li><h3>Link each phone once</h3><p>You show a code; your staff member scans it. No account and no password for staff.</p></li><li><h3>Log a ticket in a few taps</h3><p>Tap the services, add the tip as cash or card, save. The total adds itself, and each ticket gets its own number, like OP2-0927-04.</p></li><li><h3>Pull payday totals</h3><p>Pick the dates and see each person's services, cash tips, card tips and ticket count. Export a CSV for your spreadsheet.</p></li></ol>
+</div></section>
+
+<section class="block band-paper" id="features" aria-labelledby="features-h"><div class="wrap">
+<div class="head"><p class="eyebrow">Why salons pick it</p><h2 id="features-h">It does one job, and does it well.</h2></div>
+<div class="grid"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div><h3>Every phone, not one front-desk tablet</h3><p>Each staff member logs their own tickets on the phone in their pocket.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M8.5 8.6A7 7 0 0 0 5.5 18h11"/><path d="M11 6.1A7 7 0 0 1 18.4 13a3.5 3.5 0 0 1 1.9 4.2"/></svg></div><h3>No Wi-Fi? Keep working</h3><p>Tickets are saved on the phone first and sent when it's back online. A counter shows anything not sent yet.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M14.5 7.5a5.5 5.5 0 1 1-6 9"/><path d="M9 6.8v4.4M7.4 9h3.2"/></svg></div><h3>Cash and card tips, kept apart</h3><p>The tip goes on the ticket when it happens, so cash tips aren't left to memory on payday.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 3.5v3.5H7"/><path d="M12 7.5V12l3 2"/></svg></div><h3>Every change on the record</h3><p>Fix any ticket and the history shows who changed it, when, and what it was before. A void is final and stays visible.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div><h3>Close days after payday</h3><p>Once you close past days, staff can't change those tickets. A ticket dated on a closed day waits in a review list instead of moving your totals; one that arrives late is counted and flagged for you to check.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 14.5h4"/></svg></div><h3>Keep how you book and get paid</h3><p>Chairtab takes no payments and books nothing, so your booking app and card machine stay as they are.</p></div></div>
+</div></section>
+
+<section class="block" id="salons" aria-labelledby="salons-h"><div class="wrap split">
+<div>
+<p class="eyebrow">Any kind of salon</p>
+<h2 id="salons-h">Set up for your salon, in your words.</h2>
+<p>Pick your type of salon and start with a service menu for it, grouped into categories. Then make it yours: names, prices and order. Pick what your staff are called, and that word is used on every screen, in the report and in the CSV.</p>
+<ul class="types" aria-label="Types of salon, and what their staff are called by default"><li><a href="./nail-salons/">Nail <span>Techs</span></a></li><li><a href="./hair-salons/">Hair <span>Stylists</span></a></li><li><a href="./barbershops/">Barber <span>Barbers</span></a></li><li><span>Lash &amp; Brow <span>Artists</span></span></li><li><span>Skin &amp; Spa <span>Estheticians</span></span></li><li><span>Massage <span>Therapists</span></span></li><li><span>Makeup <span>Artists</span></span></li><li><span>Other <span>Staff</span></span></li></ul>
+</div>
+<figure class="phone"><img src="./assets/screens/setup.png" width="600" height="1067" alt="Setting up a salon: name, type of salon (Hair is picked), what the staff are called (Stylists) and the time zone." decoding="async" loading="lazy"></figure>
+</div></section>
+
+<section class="block band-paper" id="scope" aria-labelledby="scope-h"><div class="wrap split">
+<div>
+<p class="eyebrow">Plain about it</p>
+<h2 id="scope-h">What it doesn't do.</h2>
+<p class="lede">Chairtab replaces the ticket pad. It does not:</p>
+</div>
+<ul class="nots"><li>take payments or process tips: tips are recorded, not charged;</li><li>calculate commission or run payroll: you apply your own split to the totals;</li><li>book appointments or keep client profiles: no customer information is entered at all;</li><li>sell retail products, track inventory, or handle booth or chair rent.</li></ul>
+</div></section>
+
+<section class="block" id="faq" aria-labelledby="faq-h"><div class="wrap">
+<div class="head"><p class="eyebrow">Questions</p><h2 id="faq-h">Before you ask.</h2></div>
+<div class="faq"><div><h3>Is it ready to use?</h3><p>Chairtab is in a small pilot on iPhone and Android. It isn't in the app stores yet. The <a href="./early-access/">pilot page</a> tells you how to join.</p></div><div><h3>What does it cost?</h3><p>There is no price yet. Ask us about the pilot.</p></div><div><h3>Do my staff need their own login?</h3><p>No. The owner signs in with an email and password; a staff member's phone is linked with a one-time code from the owner.</p></div><div><h3>What do I need?</h3><p>An iPhone or Android phone for you and for each staff member who logs tickets. The owner's screens need an internet connection; staff phones work offline.</p></div></div>
+</div></section>
+
+<div class="wrap"><section class="band" aria-labelledby="band-h">
+<h2 id="band-h">Be one of the first salons on it.</h2>
+<p>We're looking for a few salons to use Chairtab in place of their ticket pad and tell us what works.</p>
+<div class="actions"><a class="btn" href="./early-access/">Join the pilot<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</section></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="about">
+<a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#b4436c"/><rect x="9" y="7" width="14" height="18" rx="3" fill="#fff"/><path d="M12.2 12.3h7.6M12.2 15.8h7.6M12.2 19.3h4.4" stroke="#b4436c" stroke-width="1.7" stroke-linecap="round"/></svg>Chairtab</a>
+<p>The ticket pad for any salon. Made by NeuEra Apps LLC.</p>
 <a href="mailto:hello@neuera.app">hello@neuera.app</a>
+</div>
+<nav aria-label="Product"><h2>Product</h2><ul><li><a href="./how-it-works/">How it works</a></li><li><a href="./tips-and-payday/">Tips &amp; payday</a></li><li><a href="./early-access/">Join the pilot</a></li></ul></nav>
+<nav aria-label="Salons"><h2>Salons</h2><ul><li><a href="./nail-salons/">Nail salons</a></li><li><a href="./hair-salons/">Hair salons</a></li><li><a href="./barbershops/">Barbershops</a></li></ul></nav>
+<nav aria-label="Help"><h2>Help</h2><ul><li><a href="./support/">Support</a></li><li><a href="./delete-account/">Delete your account</a></li><li><a href="./privacy/">Privacy</a></li><li><a href="./terms/">Terms</a></li></ul></nav>
+<p class="fine">&copy; 2026 NeuEra Apps LLC. Chairtab is in a small pilot on iPhone and Android. It isn't in the app stores yet.</p>
 </div></footer>
 </body>
 </html>
