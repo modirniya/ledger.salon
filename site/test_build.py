@@ -273,7 +273,8 @@ class AssetsTest(unittest.TestCase):
 
 class SettingsTest(unittest.TestCase):
     def test_outside_services_are_off_by_default(self):
-        self.assertIsNone(C.CUSTOM_DOMAIN)
+        # The domain is the one switch that is on: chairtab.app since 2026-12-18.
+        self.assertEqual(C.CUSTOM_DOMAIN, "chairtab.app")
         self.assertIsNone(C.CTA_URL)
         self.assertIsNone(C.ANALYTICS)
         self.assertEqual(C.SEARCH_CONSOLE_VERIFICATION, "")

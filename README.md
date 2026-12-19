@@ -1,6 +1,6 @@
 # Chairtab website
 
-The public website for [Chairtab](https://modirniya.github.io/ledger.salon/) (the domain chairtab.app is not connected yet): what the app is, support, and mirrors of its Privacy Policy and Terms of Use.
+The public website for [Chairtab](https://chairtab.app/), served by GitHub Pages from [modirniya/ledger.salon](https://github.com/modirniya/ledger.salon): what the app is, support, and mirrors of its Privacy Policy and Terms of Use.
 
 This repository is published from the `website/` directory of the (private) app repository by `tool/publish_website.sh`. Edit it there, not here.
 

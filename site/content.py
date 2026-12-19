@@ -10,12 +10,11 @@ any base path. {email} is the contact address as a link.
 # Settings. Every outside service is off by default; see docs/deploy.md §6.
 # ---------------------------------------------------------------------------
 
-# The one switch for the domain: "chairtab.app" (bought 2026-12-17). Leave it None until
-# the domain's DNS points at GitHub Pages and Pages has issued its HTTPS certificate
-# (.app only loads over HTTPS); see docs/deploy.md §6. The builder then writes CNAME and
-# moves canonical links, og:url, og:image, structured data, the sitemap and robots.txt
-# to the domain.
-CUSTOM_DOMAIN = None
+# The one switch for the domain: "chairtab.app" (bought 2026-12-17; DNS points at GitHub
+# Pages and Pages issued its HTTPS certificate on 2026-12-18; see docs/deploy.md §6). The
+# builder writes CNAME and moves canonical links, og:url, og:image, structured data, the
+# sitemap and robots.txt to the domain. None goes back to PAGES_URL.
+CUSTOM_DOMAIN = "chairtab.app"
 PAGES_URL = "https://modirniya.github.io/ledger.salon/"
 
 # The call to action's target. None sends people to an email to CONTACT_EMAIL with the
