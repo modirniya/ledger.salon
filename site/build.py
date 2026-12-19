@@ -380,16 +380,27 @@ def faq_ld(page: Page, faq: list[tuple[str, str]]) -> dict:
                            for q, a in faq]}
 
 
+# The company, as one node shared by every NeuEra site (defined on legal.neuera.app).
+PUBLISHER_ID = "https://legal.neuera.app/#organization"
+
+
+def crumb_ld(base: str, path: str, name: str) -> dict:
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": C.APP_NAME, "item": base},
+                {"@type": "ListItem", "position": 2, "name": name, "item": base + path}]}
+
+
 def home_ld(base: str) -> dict:
-    org = {"@type": "Organization", "@id": base + "#publisher", "name": C.PUBLISHER,
-           "email": C.CONTACT_EMAIL}
+    org = {"@type": "Organization", "@id": PUBLISHER_ID, "name": C.PUBLISHER,
+           "url": "https://legal.neuera.app/", "email": C.CONTACT_EMAIL}
     site = {"@type": "WebSite", "@id": base + "#website", "url": base, "name": C.APP_NAME,
-            "publisher": {"@id": base + "#publisher"}}
+            "publisher": {"@id": PUBLISHER_ID}}
     # No price and no rating: there are none yet.
     app = {"@type": "SoftwareApplication", "name": C.APP_NAME, "url": base,
            "applicationCategory": "BusinessApplication", "operatingSystem": "iOS, Android",
            "description": C.HOME["desc"], "image": base + SHARE_IMAGE[0],
-           "publisher": {"@id": base + "#publisher"}}
+           "publisher": {"@id": PUBLISHER_ID}}
     return {"@context": "https://schema.org", "@graph": [org, site, app]}
 
 
@@ -697,6 +708,7 @@ def build_feature(name: str, base: str) -> str:
         parts.append(band(page, **C.EARLY_BAND, send=True))
     else:
         parts.append(band(page))
+    ld.insert(0, crumb_ld(base, p["path"], p["nav"]))
     return layout(page, base=base, title=p["title"], desc=p["desc"], body="\n".join(parts),
                   current=name, canonical=base + p["path"], ld=ld)
 
@@ -720,7 +732,8 @@ def build_support(base: str) -> str:
 """
     return layout(page, base=base, title=s["title"], desc=s["desc"], body=body,
                   current="support", canonical=base + "support/",
-                  ld=[faq_ld(page, s["faq"])])
+                  ld=[crumb_ld(base, "support/", C.FOOTER_LABELS["support"]),
+                      faq_ld(page, s["faq"])])
 
 
 def build_delete(base: str) -> str:
@@ -746,7 +759,8 @@ def build_delete(base: str) -> str:
         parts.append("</section>")
     parts.append("</div>")
     return layout(page, base=base, title=d["title"], desc=d["desc"], body="\n".join(parts),
-                  current="delete", canonical=base + "delete-account/")
+                  current="delete", canonical=base + "delete-account/",
+                  ld=[crumb_ld(base, "delete-account/", C.FOOTER_LABELS["delete"])])
 
 
 def build_legal(kind: str, cache: Path, base: str) -> tuple[str, bool]:
