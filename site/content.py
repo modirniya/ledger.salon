@@ -1,7 +1,7 @@
 """Every word on the Chairtab website. build.py owns layout; this file owns copy.
 
 Copy is trusted HTML: fragments may carry inline tags such as <strong> or <a>.
-Links between pages are written as {page:NAME} (home, support, privacy, terms, delete,
+Links between pages are written as {page:NAME} (home, about, support, privacy, terms, delete,
 early, how, payday, nail, hair, barber) and resolved by the builder, so the site works under
 any base path. {email} is the contact address as a link.
 """
@@ -40,7 +40,7 @@ ANALYTICS = None
 SEARCH_CONSOLE_VERIFICATION = ""
 
 # The date in the sitemap's <lastmod>. Change it when the pages change.
-SITE_UPDATED = "2026-12-17"
+SITE_UPDATED = "2026-12-19"
 
 APP_NAME = "Chairtab"
 PUBLISHER = "NeuEra Apps LLC"
@@ -61,11 +61,11 @@ FOOTER_TAGLINE = "The ticket pad for any salon. Made by {publisher}."
 # "nav" label; the others use FOOTER_LABELS.
 NAV = ["how", "payday", "support"]
 FOOTER = [
-    ("Product", ["how", "payday", "early"]),
+    ("Product", ["how", "payday", "early", "about"]),
     ("Salons", ["nail", "hair", "barber"]),
     ("Help", ["support", "delete", "privacy", "terms"]),
 ]
-FOOTER_LABELS = {"support": "Support", "delete": "Delete your account", "privacy": "Privacy",
+FOOTER_LABELS = {"about": "About", "support": "Support", "delete": "Delete your account", "privacy": "Privacy",
                  "terms": "Terms"}
 FAQ_H2 = "Questions"
 EARLY_BAND = {"h2": "Ready when you are.",
@@ -687,6 +687,48 @@ DELETE = {
              "Staff have no account of their own: a phone is linked by the owner. To remove "
              "your tickets from a phone, uninstall the app. To have your name and tickets "
              "removed from the salon's records, ask the salon's owner, or write to {email}.",
+         ]},
+    ],
+}
+
+ABOUT = {
+    "title": "About Chairtab",
+    "desc": "What Chairtab is, who it's for, where it stands and who makes it.",
+    "eyebrow": "About",
+    "h1": "About Chairtab",
+    "lede": "Chairtab is the ticket pad for any salon, on every phone in it.",
+    "sections": [
+        {"id": "what", "h2": "What it is",
+         "body": [
+             "Chairtab replaces the paper service-ticket pad. Each tech, stylist or "
+             "barber logs tickets on their own phone in a few taps, even with no Wi-Fi. "
+             "The owner sees every ticket, and each person's totals for payday, with cash "
+             "and card tips apart.",
+             "Every change is on the record: a ticket's history shows who changed it, "
+             "when, and what it was before.",
+         ]},
+        {"id": "who-for", "h2": "Who it's for",
+         "body": [
+             "Salon owners and their staff: nail salons, hair salons, barbershops, lash "
+             "and brow, skin and spa, massage, makeup and more. Pick your type of salon "
+             "and Chairtab uses your words for your staff and starts you with a menu for "
+             "it.",
+             "It does one job. It takes no payments, books nothing, runs no payroll and "
+             "holds no customer information, so your booking app and card machine stay "
+             "as they are.",
+         ]},
+        {"id": "status", "h2": "Where it stands",
+         "body": [
+             "Chairtab is in a small pilot on iPhone and Android. It isn't in the app "
+             "stores yet, and there is no price yet. The {page:early} tells you how to "
+             "join.",
+         ]},
+        {"id": "who-makes-it", "h2": "Who makes it",
+         "body": [
+             "Chairtab is made by NeuEra Apps LLC, a small company in the United States. "
+             "Its privacy policy and terms are published at "
+             '<a href="https://legal.neuera.app/">legal.neuera.app</a>.',
+             "Questions? Write to {email}, or see the {page:support}.",
          ]},
     ],
 }

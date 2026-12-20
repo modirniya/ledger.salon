@@ -39,6 +39,7 @@ ARTICLE_RE = re.compile(
 # Every page of the site, by name: (output directory, link label).
 PAGES = {
     "home": ("", "home page"),
+    "about": ("about/", "about page"),
     "support": ("support/", "support page"),
     "delete": ("delete-account/", "Delete your account page"),
     "privacy": ("privacy/", "Privacy Policy"),
@@ -47,7 +48,7 @@ PAGES = {
 PAGES.update({name: (p["path"], p["link"]) for name, p in C.FEATURE_PAGES.items()})
 
 # Pages in the sitemap, in order (privacy and terms belong to the legal hub).
-INDEXED = ["home", *C.FEATURE_PAGES, "support", "delete"]
+INDEXED = ["home", *C.FEATURE_PAGES, "about", "support", "delete"]
 
 
 def png_size(path: Path) -> tuple[int, int]:
@@ -736,6 +737,29 @@ def build_support(base: str) -> str:
                       faq_ld(page, s["faq"])])
 
 
+def build_about(base: str) -> str:
+    page = page_for("about/")
+    a = C.ABOUT
+    parts = [
+        '<div class="wrap narrow page-head">',
+        eyebrow(a["eyebrow"]),
+        f'<h1>{a["h1"]}</h1>',
+        f'<p class="lede">{page.fill(a["lede"])}</p>',
+        '</div><div class="wrap narrow prose">',
+    ]
+    for s in a["sections"]:
+        parts.append(f'<section id="{s["id"]}">\n<h2>{s["h2"]}</h2>')
+        parts += [f"<p>{page.fill(p)}</p>" for p in s["body"]]
+        parts.append("</section>")
+    parts += ["</div>", band(page)]
+    about = {"@context": "https://schema.org", "@type": "AboutPage",
+             "url": base + "about/", "name": a["title"], "description": a["desc"],
+             "isPartOf": {"@id": base + "#website"}, "publisher": {"@id": PUBLISHER_ID}}
+    return layout(page, base=base, title=a["title"], desc=a["desc"], body="\n".join(parts),
+                  current="about", canonical=base + "about/",
+                  ld=[crumb_ld(base, "about/", C.FOOTER_LABELS["about"]), about])
+
+
 def build_delete(base: str) -> str:
     """The account-deletion page. Google Play asks every app with accounts for a web
     address that says how to delete one, what goes and what stays."""
@@ -824,6 +848,7 @@ def render(cache: Path = CACHE, domain: str | None = C.CUSTOM_DOMAIN) -> dict[st
     base = base_url(domain)
     files = {
         "index.html": build_home(base),
+        "about/index.html": build_about(base),
         "support/index.html": build_support(base),
         "delete-account/index.html": build_delete(base),
         "404.html": build_404(base),

@@ -116,7 +116,7 @@ class RenderTest(unittest.TestCase):
 
     def test_sitemap_lists_only_our_indexable_pages(self):
         locs = re.findall(r"<loc>([^<]+)</loc>", self.files["sitemap.xml"])
-        paths = ["", *(p["path"] for p in C.FEATURE_PAGES.values()), "support/",
+        paths = ["", *(p["path"] for p in C.FEATURE_PAGES.values()), "about/", "support/",
                  "delete-account/"]
         self.assertEqual(locs, [self.base + p for p in paths])
         self.assertEqual(self.files["sitemap.xml"].count(f"<lastmod>{C.SITE_UPDATED}</lastmod>"),
@@ -178,6 +178,19 @@ class RenderTest(unittest.TestCase):
                     "unlinkedTitle"]:
             with self.subTest(key):
                 self.assertIn(f"<strong>{strings[key]}</strong>", page)
+
+    def test_about_page_names_the_publisher_and_its_structured_data(self):
+        page = self.files["about/index.html"]
+        self.assertIn(f'<link rel="canonical" href="{self.base}about/">', page)
+        self.assertIn(C.PUBLISHER, page)
+        self.assertIn('href="https://legal.neuera.app/"', page)
+        self.assertIn(f'href="mailto:{C.CONTACT_EMAIL}"', page)
+        lds = json_lds(page)
+        types = [d["@type"] for d in lds]
+        self.assertIn("BreadcrumbList", types)
+        about = next(d for d in lds if d["@type"] == "AboutPage")
+        self.assertEqual(about["publisher"], {"@id": build.PUBLISHER_ID})
+        self.assertRegex(self.files["index.html"], r'href="[^"]*about/">About<')
 
     def test_contact_email_is_linked(self):
         self.assertIn(f'href="mailto:{C.CONTACT_EMAIL}"', self.files["support/index.html"])
